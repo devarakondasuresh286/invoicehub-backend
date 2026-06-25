@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InvoiceHub - Customers</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="app" data-page="customers">
+    <div id="appRoot"></div>
+
+    <template id="pageTemplate">
+      <section id="customersSection" class="panel">
+        <h3>Customers</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>VAT Number</th>
+                <th>Country</th>
+                <th>City</th>
+                <th>VAT Rate</th>
+              </tr>
+            </thead>
+            <tbody id="customersBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+
+    <script src="js/common.js"></script>
+    <script src="js/customers.js"></script>
+  </body>
+</html>

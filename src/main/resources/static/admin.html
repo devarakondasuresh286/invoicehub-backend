@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InvoiceHub - Admin</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="app" data-page="admin">
+    <div id="appRoot"></div>
+
+    <template id="pageTemplate">
+      <section id="adminSection" class="panel">
+        <h3>User Management</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+
+    <script src="js/common.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

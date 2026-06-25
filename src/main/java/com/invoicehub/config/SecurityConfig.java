@@ -29,7 +29,15 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**", "/ui/**", "/", "/index.html").permitAll()
+                        .requestMatchers(
+        "/",
+        "/index.html",
+        "/*.html",
+        "/css/**",
+        "/js/**",
+        "/assets/**",
+        "/api/auth/**"
+).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/reports/export").hasAnyRole("ADMIN", "USER")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()

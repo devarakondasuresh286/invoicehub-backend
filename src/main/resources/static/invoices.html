@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InvoiceHub - Invoices</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="app" data-page="invoices">
+    <div id="appRoot"></div>
+
+    <template id="pageTemplate">
+      <section id="invoicesSection" class="panel">
+        <div class="toolbar">
+          <select id="invoiceStatusFilter">
+            <option value="ALL">All</option>
+            <option value="PAID">Paid</option>
+            <option value="PENDING">Pending</option>
+            <option value="OVERDUE">Overdue</option>
+          </select>
+          <button class="btn-primary" id="refreshInvoicesBtn">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Customer</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Total</th>
+                <th>VAT</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="invoicesBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </template>
+
+    <script src="js/common.js"></script>
+    <script src="js/invoices.js"></script>
+  </body>
+</html>
