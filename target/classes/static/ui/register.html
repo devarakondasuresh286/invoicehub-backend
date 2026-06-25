@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InvoiceHub - Sign Up</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth">
+    <main class="auth-card" aria-label="Sign up form">
+      <div class="brand" aria-hidden="true">
+        <svg width="34" height="38" viewBox="0 0 34 38" xmlns="http://www.w3.org/2000/svg">
+          <rect x="9" y="3" width="22" height="31" rx="4" fill="none" stroke="#2f67da" stroke-width="3" />
+          <line x1="14" y1="11" x2="25" y2="11" stroke="#2f67da" stroke-width="2.5" />
+          <line x1="14" y1="18" x2="25" y2="18" stroke="#2f67da" stroke-width="2.5" />
+          <line x1="14" y1="25" x2="25" y2="25" stroke="#2f67da" stroke-width="2.5" />
+          <rect x="1.5" y="15" width="7.5" height="19" rx="2" fill="none" stroke="#2f67da" stroke-width="3" />
+        </svg>
+        <h1>InvoiceHub</h1>
+      </div>
+
+      <p class="subtitle">Create your account</p>
+
+      <p class="footer-text" style="margin-top: 0; margin-bottom: 18px; font-size: 1rem">
+        New signups are created as User accounts. Admin accounts are managed by Admin.
+      </p>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" name="fullName" type="text" placeholder="John Doe" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="........" required />
+        </div>
+
+        <button class="btn-primary" type="submit">Sign Up</button>
+        <p id="msg" class="error hidden" role="alert"></p>
+      </form>
+
+      <p class="footer-text">
+        Already have an account?
+        <a href="login.html">Sign In</a>
+      </p>
+    </main>
+
+    <script>
+      const form = document.getElementById("registerForm");
+      const msg = document.getElementById("msg");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        msg.classList.add("hidden");
+
+        const payload = {
+          fullName: document.getElementById("fullName").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          password: document.getElementById("password").value,
+        };
+
+        try {
+          const res = await fetch("/api/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          if (!res.ok) {
+            throw new Error("Registration failed. Check data and try again.");
+          }
+
+          const data = await res.json();
+          localStorage.setItem("invoicehub.token", data.token);
+          localStorage.setItem("invoicehub.user", JSON.stringify(data));
+          location.href = "app.html";
+        } catch (err) {
+          msg.textContent = err.message;
+          msg.classList.remove("hidden");
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InvoiceHub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="app">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="logo">InvoiceHub</div>
+        <nav class="menu">
+          <button class="active" data-section="dashboard">Dashboard</button>
+          <button data-section="invoices">Invoices</button>
+          <button data-section="customers">Customers</button>
+          <button data-section="payments">Payments</button>
+          <button data-section="reports">Reports</button>
+          <button data-section="admin">Admin</button>
+        </nav>
+        <div class="user-box">
+          <div id="userName">-</div>
+          <small id="userRole">-</small>
+          <div style="margin-top: 14px">
+            <button id="logoutBtn" class="btn-primary" style="width: 100%; height: 44px; font-size: 0.95rem">Logout</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="topbar">
+          <h2 id="sectionTitle">Dashboard</h2>
+          <small id="today"></small>
+        </div>
+
+        <section id="dashboardSection" class="panel">
+          <div class="cards" id="dashboardCards"></div>
+          <h3>Recent Invoices</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Customer</th>
+                  <th>Issue Date</th>
+                  <th>Due Date</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentInvoicesBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="invoicesSection" class="panel hidden">
+          <div class="toolbar">
+            <select id="invoiceStatusFilter">
+              <option value="ALL">All</option>
+              <option value="PAID">Paid</option>
+              <option value="PENDING">Pending</option>
+              <option value="OVERDUE">Overdue</option>
+            </select>
+            <button class="btn-primary" id="refreshInvoicesBtn">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Customer</th>
+                  <th>Issue Date</th>
+                  <th>Due Date</th>
+                  <th>Total</th>
+                  <th>VAT</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="invoicesBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="customersSection" class="panel hidden">
+          <h3>Customers</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>VAT Number</th>
+                  <th>Country</th>
+                  <th>City</th>
+                  <th>VAT Rate</th>
+                </tr>
+              </thead>
+              <tbody id="customersBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="paymentsSection" class="panel hidden">
+          <div class="toolbar">
+            <select id="paymentInvoice"></select>
+            <input id="paymentAmount" type="number" step="0.01" min="0" placeholder="Amount" />
+            <select id="paymentMethod">
+              <option>BANK_TRANSFER</option>
+              <option>CARD</option>
+              <option>CASH</option>
+              <option>OTHER</option>
+            </select>
+            <button class="btn-primary" id="recordPaymentBtn">Record Payment</button>
+          </div>
+          <p id="paymentMessage" class="hidden"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Invoice</th>
+                  <th>Customer</th>
+                  <th>Method</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="paymentsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="reportsSection" class="panel hidden">
+          <div class="toolbar">
+            <button class="btn-primary" id="downloadReportBtn">Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Invoices</th>
+                  <th>Revenue</th>
+                  <th>VAT</th>
+                </tr>
+              </thead>
+              <tbody id="reportsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="adminSection" class="panel hidden">
+          <h3>User Management</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
