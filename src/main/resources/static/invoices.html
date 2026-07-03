@@ -11,6 +11,17 @@
 
     <template id="pageTemplate">
       <section id="invoicesSection" class="panel">
+        <form id="invoiceForm" class="toolbar">
+          <input id="invoiceId" type="hidden" />
+          <select id="invoiceCustomer" required></select>
+          <input id="invoiceIssueDate" type="date" required />
+          <input id="invoiceDueDate" type="date" required />
+          <input id="invoiceSubTotal" type="number" min="0" step="0.01" placeholder="Subtotal" required />
+          <input id="invoiceNotes" type="text" placeholder="Notes" />
+          <button class="btn-primary" id="saveInvoiceBtn" type="submit">Create Invoice</button>
+          <button class="btn-primary secondary hidden" id="cancelInvoiceEditBtn" type="button">Cancel</button>
+        </form>
+        <p id="invoiceMessage" class="hidden" role="alert"></p>
         <div class="toolbar">
           <select id="invoiceStatusFilter">
             <option value="ALL">All</option>
@@ -31,6 +42,7 @@
                 <th>Total</th>
                 <th>VAT</th>
                 <th>Status</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="invoicesBody"></tbody>

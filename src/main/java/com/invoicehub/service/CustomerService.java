@@ -16,7 +16,11 @@ public class CustomerService {
 
     private final CustomerRepository customerRepository;
 
-    public List<CustomerResponse> findAll() {
+    public List<CustomerResponse> findAll(String search) {
+        if (search != null && !search.isBlank()) {
+            return customerRepository.findByNameContainingIgnoreCase(search.trim()).stream().map(this::map).toList();
+        }
+
         return customerRepository.findAll().stream().map(this::map).toList();
     }
 

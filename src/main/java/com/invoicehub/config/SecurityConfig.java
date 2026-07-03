@@ -33,10 +33,13 @@ public class SecurityConfig {
         "/",
         "/index.html",
         "/*.html",
-        "/css/**",
-        "/js/**",
-        "/assets/**",
-        "/api/auth/**"
+                        "/css/**",
+                        "/js/**",
+                        "/assets/**",
+        "/api/auth/**",
+        "/swagger-ui/**",
+        "/swagger-ui.html",
+        "/v3/api-docs/**"
 ).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/reports/export").hasAnyRole("ADMIN", "USER")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")

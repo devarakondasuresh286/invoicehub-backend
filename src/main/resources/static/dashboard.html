@@ -12,6 +12,38 @@
     <template id="pageTemplate">
       <section id="dashboardSection" class="panel">
         <div class="cards" id="dashboardCards"></div>
+        <div class="chart-grid" id="dashboardCharts">
+          <article class="chart-card">
+            <div class="chart-card-header">
+              <h3>Monthly Revenue</h3>
+              <span>Revenue (&euro;)</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="monthlyRevenueChart"></canvas>
+              <p class="chart-message" id="monthlyRevenueMessage">Loading chart data...</p>
+            </div>
+          </article>
+          <article class="chart-card">
+            <div class="chart-card-header">
+              <h3>Invoice Status</h3>
+              <span>Invoices</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="invoiceStatusChart"></canvas>
+              <p class="chart-message" id="invoiceStatusMessage">Loading chart data...</p>
+            </div>
+          </article>
+          <article class="chart-card chart-card-wide">
+            <div class="chart-card-header">
+              <h3>Customer Growth</h3>
+              <span>Customers</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="customerGrowthChart"></canvas>
+              <p class="chart-message" id="customerGrowthMessage">Loading chart data...</p>
+            </div>
+          </article>
+        </div>
         <h3>Recent Invoices</h3>
         <div class="table-wrap">
           <table>
@@ -32,6 +64,7 @@
     </template>
 
     <script src="js/common.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/dashboard.js"></script>
   </body>
 </html>

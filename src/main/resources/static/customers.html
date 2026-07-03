@@ -12,6 +12,23 @@
     <template id="pageTemplate">
       <section id="customersSection" class="panel">
         <h3>Customers</h3>
+        <div class="toolbar">
+          <input id="customerSearch" type="search" placeholder="Search by name" />
+          <button class="btn-primary" id="searchCustomersBtn" type="button">Search</button>
+          <button class="btn-primary secondary" id="clearCustomerSearchBtn" type="button">Clear</button>
+        </div>
+        <form id="customerForm" class="toolbar">
+          <input id="customerId" type="hidden" />
+          <input id="customerName" type="text" placeholder="Name" required />
+          <input id="customerEmail" type="email" placeholder="Email" required />
+          <input id="customerVatNumber" type="text" placeholder="VAT Number" required />
+          <input id="customerCountry" type="text" placeholder="Country" required />
+          <input id="customerCity" type="text" placeholder="City" required />
+          <input id="customerVatRate" type="number" min="0" max="100" step="0.01" placeholder="VAT Rate" required />
+          <button class="btn-primary" id="saveCustomerBtn" type="submit">Create Customer</button>
+          <button class="btn-primary secondary hidden" id="cancelCustomerEditBtn" type="button">Cancel</button>
+        </form>
+        <p id="customerMessage" class="hidden" role="alert"></p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -22,6 +39,7 @@
                 <th>Country</th>
                 <th>City</th>
                 <th>VAT Rate</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="customersBody"></tbody>

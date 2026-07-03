@@ -1,14 +1,21 @@
 package com.invoicehub.service;
 
+import com.invoicehub.dto.DashboardChartsResponse;
 import com.invoicehub.dto.DashboardResponse;
+import com.invoicehub.dto.InvoiceStatusMetricResponse;
 import com.invoicehub.dto.InvoiceResponse;
+import com.invoicehub.dto.MonthlyMetricResponse;
 import com.invoicehub.dto.ReportRowResponse;
+import com.invoicehub.entity.Customer;
 import com.invoicehub.entity.Invoice;
 import com.invoicehub.entity.InvoiceStatus;
+import com.invoicehub.repository.CustomerRepository;
 import com.invoicehub.repository.InvoiceRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @Service
@@ -16,6 +23,7 @@ import java.util.*;
 public class DashboardService {
 
     private final InvoiceRepository invoiceRepository;
+    private final CustomerRepository customerRepository;
     private final InvoiceService invoiceService;
 
     public DashboardResponse getDashboard() {
@@ -73,6 +81,84 @@ public class DashboardService {
         }
 
         return rows;
+    }
+
+    public DashboardChartsResponse getDashboardCharts() {
+        invoiceService.refreshOverdueStatuses();
+
+        List<Invoice> invoices = invoiceRepository.findAll();
+        List<Customer> customers = customerRepository.findAll();
+        List<YearMonth> months = lastTwelveMonths();
+
+        return new DashboardChartsResponse(
+                monthlyRevenue(invoices, months),
+                invoiceStatus(invoices),
+                customerGrowth(customers, months)
+        );
+    }
+
+    private List<MonthlyMetricResponse> monthlyRevenue(List<Invoice> invoices, List<YearMonth> months) {
+        Map<YearMonth, Double> revenueByMonth = new TreeMap<>();
+        for (YearMonth month : months) {
+            revenueByMonth.put(month, 0.0);
+        }
+
+        for (Invoice invoice : invoices) {
+            YearMonth month = YearMonth.from(invoice.getIssueDate());
+            if (revenueByMonth.containsKey(month)) {
+                revenueByMonth.put(month, revenueByMonth.get(month) + invoice.getTotalAmount());
+            }
+        }
+
+        return revenueByMonth.entrySet().stream()
+                .map(entry -> new MonthlyMetricResponse(formatMonth(entry.getKey()), round2(entry.getValue())))
+                .toList();
+    }
+
+    private List<InvoiceStatusMetricResponse> invoiceStatus(List<Invoice> invoices) {
+        Map<InvoiceStatus, Long> counts = new EnumMap<>(InvoiceStatus.class);
+        for (InvoiceStatus status : InvoiceStatus.values()) {
+            counts.put(status, 0L);
+        }
+
+        for (Invoice invoice : invoices) {
+            counts.put(invoice.getStatus(), counts.get(invoice.getStatus()) + 1);
+        }
+
+        return Arrays.stream(InvoiceStatus.values())
+                .map(status -> new InvoiceStatusMetricResponse(status.name(), counts.get(status)))
+                .toList();
+    }
+
+    private List<MonthlyMetricResponse> customerGrowth(List<Customer> customers, List<YearMonth> months) {
+        Map<YearMonth, Long> customersByMonth = new TreeMap<>();
+        for (YearMonth month : months) {
+            customersByMonth.put(month, 0L);
+        }
+
+        for (Customer customer : customers) {
+            YearMonth month = YearMonth.from(customer.getCreatedAt());
+            if (customersByMonth.containsKey(month)) {
+                customersByMonth.put(month, customersByMonth.get(month) + 1);
+            }
+        }
+
+        return customersByMonth.entrySet().stream()
+                .map(entry -> new MonthlyMetricResponse(formatMonth(entry.getKey()), entry.getValue().doubleValue()))
+                .toList();
+    }
+
+    private List<YearMonth> lastTwelveMonths() {
+        YearMonth currentMonth = YearMonth.now();
+        List<YearMonth> months = new ArrayList<>();
+        for (int i = 11; i >= 0; i--) {
+            months.add(currentMonth.minusMonths(i));
+        }
+        return months;
+    }
+
+    private String formatMonth(YearMonth month) {
+        return month.format(DateTimeFormatter.ofPattern("yyyy-MM"));
     }
 
     private double round2(double value) {

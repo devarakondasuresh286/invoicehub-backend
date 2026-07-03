@@ -7,7 +7,6 @@
     { key: "customers", label: "Customers", href: "customers.html" },
     { key: "payments", label: "Payments", href: "payments.html" },
     { key: "reports", label: "Reports", href: "reports.html" },
-    { key: "admin", label: "Admin", href: "admin.html" },
   ];
 
   function getToken() {
@@ -71,6 +70,22 @@
 
     if (!res.ok) {
       const text = await res.text();
+      let parsed = null;
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        parsed = null;
+      }
+
+      if (parsed) {
+        if (parsed.message) {
+          throw new Error(parsed.message);
+        }
+        if (parsed.errors) {
+          throw new Error(Object.values(parsed.errors).join(" "));
+        }
+      }
+
       throw new Error(text || "Request failed");
     }
 
@@ -91,21 +106,32 @@
     }
 
     const user = getUser();
-    const activeTitle = title || pageKey.charAt(0).toUpperCase() + pageKey.slice(1);
+
+const menuPages = [...pages];
+
+if (user.role === "ROLE_ADMIN") {
+  menuPages.push({
+    key: "admin",
+    label: "Admin",
+    href: "admin.html",
+  });
+}
+
+const activeTitle = title || pageKey.charAt(0).toUpperCase() + pageKey.slice(1);
 
     root.innerHTML = `
       <div class="layout">
         <aside class="sidebar">
           <div class="logo">InvoiceHub</div>
           <nav class="menu" aria-label="Primary">
-            ${pages
-              .map(
-                (page) => `
-              <a href="${page.href}" class="${page.key === pageKey ? "active" : ""}" aria-current="${page.key === pageKey ? "page" : "false"}">${page.label}</a>
-            `,
-              )
-              .join("")}
-          </nav>
+  ${menuPages
+    .map(
+      (page) => `
+      <a href="${page.href}" class="${page.key === pageKey ? "active" : ""}" aria-current="${page.key === pageKey ? "page" : "false"}">${page.label}</a>
+    `,
+    )
+    .join("")}
+</nav>
           <div class="user-box">
             <div id="userName"></div>
             <small id="userRole"></small>

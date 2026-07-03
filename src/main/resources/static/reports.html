@@ -12,8 +12,14 @@
     <template id="pageTemplate">
       <section id="reportsSection" class="panel">
         <div class="toolbar">
+          <select id="reportType">
+            <option value="monthly">Monthly Report</option>
+            <option value="vat">VAT Report</option>
+          </select>
+          <button class="btn-primary" id="refreshReportsBtn">Refresh</button>
           <button class="btn-primary" id="downloadReportBtn">Export CSV</button>
         </div>
+        <p id="reportMessage" class="hidden" role="alert"></p>
         <div class="table-wrap">
           <table>
             <thead>

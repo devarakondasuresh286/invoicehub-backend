@@ -4,6 +4,7 @@ import com.invoicehub.dto.AdminUserResponse;
 import com.invoicehub.dto.ApiMessageResponse;
 import com.invoicehub.entity.RoleName;
 import com.invoicehub.entity.User;
+import com.invoicehub.exception.BadRequestException;
 import com.invoicehub.exception.ResourceNotFoundException;
 import com.invoicehub.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -39,6 +40,19 @@ public class AdminService {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
         user.setActive(!user.isActive());
+        return map(userRepository.save(user));
+    }
+
+    public AdminUserResponse updateRole(Long id, String role) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
+
+        try {
+            user.setRole(RoleName.valueOf(role.toUpperCase()));
+        } catch (Exception ignored) {
+            throw new BadRequestException("Invalid role: " + role);
+        }
+
         return map(userRepository.save(user));
     }
 
