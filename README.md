@@ -1,117 +1,301 @@
-# InvoiceHub
+# InvoiceHub – VAT Invoice Management System
 
-InvoiceHub is a backend-driven Invoice Management System built with Java and Spring Boot to manage invoices, customers, payments, VAT calculations, reports, and admin operations.
+InvoiceHub is a full-stack VAT Invoice Management System developed using Java and Spring Boot. It enables businesses to securely manage customers, invoices, payments, VAT calculations, reports, and user administration through a modern web interface.
 
-## Tech Stack
+---
+
+# Project Highlights
+
+- JWT Authentication & Authorization
+- Role-Based Access Control (Admin/User)
+- Customer Management (CRUD)
+- Invoice Management (CRUD)
+- Automatic VAT Calculation
+- Payment Management
+- Invoice Status Tracking (PAID, PENDING, OVERDUE)
+- Dashboard Analytics
+- Reports & CSV Export
+- PDF Invoice Generation
+- Admin User Management
+- RESTful API Architecture
+
+---
+
+# Application Screenshots
+
+## Login
+
+![Login](screenshots/signin.png.png)
+
+
+## Dashboard
+
+![Dashboard](screenshots/dashboard.png.png)
+
+
+## Customers
+
+![Customers](screenshots/customers.png.png)
+
+
+## Invoices
+
+![Invoices](screenshots/invoice.png.png)
+
+
+## Payments
+
+![Payments](screenshots/payment.png.png)
+
+
+## Reports
+
+![Reports](screenshots/report.png.png)
+
+
+## Admin Panel
+
+![Admin Panel](screenshots/admin.png.png)
+
+
+---
+
+# Tech Stack
+
+## Backend
 
 - Java 17
 - Spring Boot 3
-- Spring Security + JWT
+- Spring Security
+- JWT Authentication
 - Spring Data JPA (Hibernate)
-- PostgreSQL
-- Maven
-- HTML/CSS/JavaScript frontend templates
-
-## Project Structure
-
-```
-src/main/java/com/invoicehub
-	config/         Security, JWT, seed data
-	controller/     REST API controllers
-	dto/            Request/response DTOs
-	entity/         JPA entities and enums
-	exception/      Global exception handling
-	repository/     Spring Data repositories
-	service/        Business logic layer
-
-src/main/resources
-	application.properties
-	static/ui/      Frontend files (login/register/app)
-```
-
-## Database Configuration
-
-Configured in `src/main/resources/application.properties`:
-
-- Host: `localhost`
-- Port: `5432`
-- Database: `postgres` (default PostgreSQL database)
-- Schema: `invoicehub` (auto-created on startup)
-- Username: `postgres`
-- Password: `Suresh@123`
-
-## Main Features Implemented
-
-- Authentication
-	- `POST /api/auth/register`
-	- `POST /api/auth/login`
-	- JWT-based stateless security
-- Invoice Management
-	- CRUD APIs with VAT auto-calculation
-	- Status tracking (`PAID`, `PENDING`, `OVERDUE`)
-	- Overdue auto-refresh by due date
-- Customer Management
-	- CRUD APIs for customer and VAT profile
-- Payment Management
-	- Record payments against invoices
-	- Prevent overpayment
-	- Auto-update invoice status after payment
-- Dashboard and Reports
-	- Dashboard summary API
-	- Monthly breakdown API
-	- CSV export API
-- Admin Management
-	- List users
-	- Toggle user active/inactive
-	- Delete users
 
 ## Frontend
 
-Frontend templates are available in both:
+- HTML5
+- CSS3
+- JavaScript
 
-- `ui/` (editable source templates)
-- `src/main/resources/static/ui/` (served by Spring Boot)
+## Database
 
-Pages:
+- PostgreSQL
 
-- `/ui/login.html`
-- `/ui/register.html`
-- `/ui/app.html`
+## Tools
 
-## Seeded Demo Data
+- Maven
+- Git
+- GitHub
+- Postman
+- IntelliJ IDEA
+- VS Code
 
-Users:
+---
 
-- Admin: `admin@invoicehub.app` / `Admin@123`
-- User: `demo@invoicehub.app` / `User@123`
+# Project Architecture
 
-Sample customers, invoices, and payments are auto-seeded on first run.
+```
+Browser
+      │
+HTML / CSS / JavaScript
+      │
+REST APIs
+      │
+Spring Boot
+      │
+Controller
+      │
+Service
+      │
+Repository
+      │
+PostgreSQL
+```
 
-## Run Instructions
+---
 
-1. Ensure PostgreSQL is running (no manual database creation required).
-2. Run the application:
+# Features
+
+## Authentication
+
+- User Registration
+- User Login
+- JWT Authentication
+- BCrypt Password Encryption
+- Role-Based Authorization
+
+---
+
+## Customer Management
+
+- Create Customer
+- View Customers
+- Update Customer
+- Delete Customer
+- Customer Search
+
+---
+
+## Invoice Management
+
+- Create Invoice
+- View Invoices
+- Update Invoice
+- Delete Invoice
+- Automatic VAT Calculation
+- Status Management
+- PDF Invoice Download
+
+---
+
+## Payment Management
+
+- Record Payments
+- Prevent Overpayments
+- Auto Update Invoice Status
+
+---
+
+## Reports
+
+- Dashboard Summary
+- Monthly Reports
+- VAT Reports
+- CSV Export
+
+---
+
+## Admin Module
+
+- View Users
+- Enable / Disable Users
+- Change User Roles
+- Delete Users
+
+---
+
+# Folder Structure
+
+```
+src
+│
+├── main
+│   ├── java
+│   │   └── com.invoicehub
+│   │       ├── config
+│   │       ├── controller
+│   │       ├── dto
+│   │       ├── entity
+│   │       ├── exception
+│   │       ├── repository
+│   │       ├── service
+│   │       └── InvoiceHubApplication.java
+│   │
+│   └── resources
+│       ├── application.properties
+│       └── static
+│           ├── css
+│           ├── js
+│           ├── dashboard.html
+│           ├── customers.html
+│           ├── invoices.html
+│           ├── payments.html
+│           ├── reports.html
+│           ├── admin.html
+│           ├── login.html
+│           └── register.html
+```
+
+---
+
+# Database
+
+Database: PostgreSQL
+
+Main Tables
+
+- Users
+- Customers
+- Invoices
+- Payments
+
+Hibernate automatically creates and updates database tables.
+
+---
+
+# Installation
+
+## Clone Repository
+
+```bash
+git clone https://github.com/devarakondasuresh286/InvoiceHub.git
+```
+
+## Navigate
+
+```bash
+cd InvoiceHub
+```
+
+## Configure PostgreSQL
+
+Update your `application.properties` with your PostgreSQL credentials.
+
+## Run
 
 ```bash
 mvn spring-boot:run
 ```
 
-3. Open:
+Open
 
-- `http://localhost:8080/ui/login.html`
+```
+http://localhost:8080/login.html
+```
 
-## API Examples
+---
 
-- `GET /api/invoices`
-- `POST /api/invoices`
-- `GET /api/customers`
-- `POST /api/payments`
-- `GET /api/reports/dashboard`
-- `GET /api/reports/monthly`
-- `GET /api/reports/export`
+# REST APIs
 
-## Notes
+The application exposes REST APIs for:
 
-- CORS is enabled for local development.
-- Passwords are encrypted with BCrypt.
-- Validation and global exception handling return consistent error payloads.
+- Authentication
+- Customers
+- Invoices
+- Payments
+- Reports
+- Dashboard
+- Admin
+
+---
+
+# Security
+
+- JWT Authentication
+- Spring Security
+- BCrypt Password Encryption
+- Role-Based Access Control
+
+---
+
+# Future Improvements
+
+- Email Notifications
+- Docker Deployment
+- Cloud Deployment
+- Dashboard Charts
+- Excel Export
+- Multi-Currency Support
+
+---
+
+# Author
+
+**Suresh Devarakonda**
+
+- GitHub: https://github.com/devarakondasuresh286
+
+---
+
+# License
+
+This project is developed for learning, portfolio, and demonstration purposes.
